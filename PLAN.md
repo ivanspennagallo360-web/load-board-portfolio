@@ -46,11 +46,11 @@ The board is a dense table on desktop and a stack of cards on mobile, with filte
 
 ```
 LOAD #   STATUS        ORIGIN (problem)          DEST (result)              EQUIPMENT            ACTIONS
-DK-001   DELIVERED     Pickups tracked on paper  Live app, real business    Next.js Supabase     [Details] [Live] [Code]
-CF-002   DELIVERED     Flight deals missed       SMS alert at target price  Python SMS API       [Details] [Code]
-JS-003   IN TRANSIT    Job ads spread over pages One JSON of jobs + salary  Python BS4           [Details] [Code]
-RP-004   AT PICKUP     Routes planned by hand    Route prototype            Python               [Details] [Code]
-PF-005   IN TRANSIT    No portfolio              This site                  Next.js Vercel       [Details] [Code]
+DK-001   IN TRANSIT    Pickups tracked by hand   App for the whole round  Next.js Supabase     [Details] [Code]
+CF-002   DELIVERED     Flight deals missed       SMS below target price   Python Twilio        [Details] [Code]
+PF-005   IN TRANSIT    No portfolio              This site                Next.js Vercel       [Details] [Code]
+RP-004   AT PICKUP     Routes planned by hand    Route prototype          Python Streamlit     [Details] [Code]
+JS-003   PLANNED       Job ads spread over pages One JSON of jobs + salary Python BS4          [Details]
 ```
 
 Clicking a row opens `/loads/[slug]`. The ORIGIN and DEST columns together are the "route".
@@ -76,42 +76,44 @@ Clicking a row opens `/loads/[slug]`. The ORIGIN and DEST columns together are t
 
 ## Project loads: wording for each
 
-Five loads, Dobar Komšija first because a real business uses it. Statuses marked (assumed) are my guesses; change them to match where each project really stands.
+Five loads, Dobar Komšija first because it is the biggest project. Statuses were confirmed on Dec 12, 2026. The final wording lives in `src/data/loads.ts`; if the two ever differ, that file wins.
 
-**DK-001 · Dobar Komšija · Delivered**
+**DK-001 · Dobar Komšija · In transit (featured)**
 
-- **Route:** A local business in Kragujevac tracked clients and waste pickups by hand → a web app it uses every day.
-- **Cargo:** Client list, pickup scheduling, admin-only login, works on a phone.
-- **Equipment:** Next.js, Supabase, Vercel, Claude Code.
+- **Route:** A local business in Kragujevac tracks clients and waste pickups by hand → a web app for the whole round, designed to handle over 100 pickups a month.
+- **Cargo:** Client list with a map, regular and one-off pickup scheduling, today's route in driving order, works on a phone and offline, admin-only login.
+- **Equipment:** Next.js, React, TypeScript, Tailwind, Supabase, Leaflet, Vercel, Claude Code.
 - **Driver's note:** I planned it as a written spec split into tasks and built it with Claude Code, from first page to deploy.
-- **Links:** Try the demo (no login), GitHub.
+- **Links:** GitHub now; Try the demo (no login) once demo mode works.
+- **Don't claim daily use:** it was built for the business, which doesn't use it yet. The 100 pickups are what it is designed for, not a result.
 
 **CF-002 · Cheap Flight Search · Delivered**
 
-- **Route:** Good flight prices come and go before you see them → an SMS the moment a route drops below your target price.
-- **Cargo:** Price tracking, SMS alerts, environment variables for keys, error handling.
-- **Equipment:** Python, flight price API, SMS API (provider assumed).
+- **Route:** Good flight prices come and go before you see them → each run checks every route and sends an SMS when a price is below your target.
+- **Cargo:** Destinations in a Google Sheet, Google Flights prices for a date 30 days ahead, SMS alerts, environment variables for keys, error handling.
+- **Equipment:** Python, SerpApi, Sheety, Twilio.
+- **Driver's note:** Started in the 100 Days of Code course, then extended.
 - **Links:** GitHub.
 
-**JS-003 · Infostud job scraper · In transit (assumed)**
+**JS-003 · Job ad scraper · Planned**
 
-- **Route:** Job ads spread over many pages with salaries buried in text → one clean JSON file of listings with salaries pulled out.
+- **Route:** Job ads spread over many pages with salaries buried in the text → the goal is one clean JSON file of listings with salaries pulled out.
 - **Cargo:** Multi-page scraping, regex salary extraction, JSON export.
 - **Equipment:** Python, BeautifulSoup, regex.
-- **Links:** GitHub (once the repo is up).
+- **Links:** none yet. Don't name the job site.
 
-**RP-004 · Route planner prototype · At pickup (assumed)**
+**RP-004 · Route planner prototype · At pickup**
 
-- **Route:** Pickup routes around Kragujevac planned by hand → a mobile-friendly prototype that plans the route.
-- **Cargo:** Route planning, mobile layout. Pairs with Dobar Komšija.
-- **Equipment:** Python.
+- **Route:** Pickup routes around Kragujevac planned by hand → a phone-friendly prototype that draws the driving route between two stops.
+- **Cargo:** Customer list, driving route with distance and time, interactive map. Pairs with Dobar Komšija.
+- **Equipment:** Python, Streamlit, openrouteservice, Folium.
 - **Links:** GitHub (garbage\_disposal repo).
 
 **PF-005 · This site · In transit**
 
 - **Route:** A career switch that's hard to explain on a CV → a portfolio that explains it in one look.
 - **Cargo:** Load board UI, filters, detail pages, data in one file.
-- **Equipment:** Next.js, TypeScript, Tailwind, Vercel.
+- **Equipment:** Next.js, React, TypeScript, Tailwind, Vercel, Claude Code.
 - **Links:** GitHub, you're on it.
 
 Later loads to add when ready: a logistics ML project from your DataCamp track (for example, predicting late deliveries) would fit the theme perfectly.
@@ -134,19 +136,20 @@ export type Load = {
   destination: string;   // the result, one short line
   cargo: string[];       // features, 3 to 5 items
   equipment: string[];   // tech stack
-  tags: ("web" | "python" | "ai" | "automation")[]; // for filter chips
+  tags: ("web" | "python" | "ai" | "automation")[]; // for filter chips; "ai" = AI inside the product, not built with AI tools
   driverNote?: string;   // one or two sentences, first person
   links: { live?: string; github?: string };
   images?: { src: string; alt: string }[]; // files in /public/loads/<slug>/
-  pickupDate: string;    // "2026-10" when you started
-  deliveryDate?: string; // "2026-11" when it went live
+  pickupDate?: string;   // "2026-10" when you started; empty for planned loads
+  deliveryDate?: string; // "2026-11" when it was finished
+  updatedDate?: string;  // "2026-12-06" last change, used by the Age column
   featured?: boolean;    // pins it to the top
 };
 
 export const loads: Load[] = [ /* one object per project */ ];
 ```
 
-Sort order on the board: featured first, then delivered before in transit, then newest delivery date.
+Sort order on the board (`sortLoads` in the same file): featured first, then delivered, in transit, at pickup, planned, then newest delivery date. Loads that aren't delivered use their start month.
 
 ## Styling and mobile
 
@@ -207,10 +210,10 @@ Save the four DAT screenshots as `references/dat-1.png` to `dat-4.png`.
 | --- | --- | --- |
 | Top nav | Thin white bar, uppercase grey text links split by thin vertical lines, active link dark and bold, icons and user name on the right | LOADS, ABOUT, CONTACT, GITHUB split the same way, your name on the right |
 | Big tab buttons | Wide rounded buttons with an icon: Search Trucks, Post Trucks, Search Loads; active one dark charcoal with white text | SEARCH LOADS (projects, active), DRIVER PROFILE (about), CONTACT DISPATCH |
-| Filter strip | Row of Min/Max inputs (Mileage, RPM, Rate) split by thin vertical lines | Stats strip instead: Years in logistics 9 \| Loads delivered 2 \| Live apps 1 \| Stack Next.js, Python |
-| Saved searches panel | Green New Load Search button, then rows with a green count badge (filled when there are results, outline when 0), bell icon, truck, origin, avail date; selected row dark | Quick filter rows: Web apps, Python tools, AI and ML, each with a green count badge; clicking a row filters the board and turns it dark |
+| Filter strip | Row of Min/Max inputs (Mileage, RPM, Rate) split by thin vertical lines | Stats strip instead: Years in logistics 9 \| Loads delivered \| Live apps \| Stack Next.js, Python. Count the loads from `loads.ts` |
+| Saved searches panel | Green New Load Search button, then rows with a green count badge (filled when there are results, outline when 0), bell icon, truck, origin, avail date; selected row dark | Quick filter rows: Web apps, Python tools, AI and ML (0 for now, outline badge), each with a green count badge; clicking a row filters the board and turns it dark |
 | Results header | "365 TOTAL RESULTS" in large uppercase, tabs All / Preferred / Blocked on the right | "5 TOTAL LOADS", tabs All / Delivered / In transit |
-| Group band | Grey full-width row: "233 EXACT MATCHES" | "2 DELIVERED" and "3 IN TRANSIT" bands splitting the table |
+| Group band | Grey full-width row: "233 EXACT MATCHES" | One band per status with its count, for example "1 DELIVERED" and "2 IN TRANSIT", splitting the table |
 | Results table | Dense white table, sortable headers with arrow, checkbox column, blue links for trip miles and company, heart for preferred, short codes (V, F) in narrow columns | Columns: Age (time since last update) · Start · Type (WEB, PY, AI) · Status (D, T) · Origin (problem) · Destination (result) · Load (project name as a blue link, heart if featured) · Equipment · Links |
 | Right sidebar | Dark grey "REFINE YOUR SEARCH" panel with stacked boxes: Age slider, Trip, Equipment, Availability, Company | "REFINE YOUR SEARCH": Status, Type, Equipment (stack checkboxes), Year |
 | Post form | Dark band with inline inputs, a Comments box with a character limit, blue "+ POST" button | Contact form in the same style: Name, Email, Message, blue "+ SEND" button |
@@ -287,8 +290,8 @@ Follow the start-up order first, then do the phases in this order: 1, 2, 3, 4, 5
 - For Phases 3, 4, 5, 5b and 6, press Shift+Tab for plan mode first, check Claude Code's plan, then let it build. Phases 1, 2, 7 and 8 can run straight away.
 - Check the result in the browser, then commit and push after every phase.
 
-* [ ] **Phase 1: Set up the project.** "Create a Next.js app (App Router, TypeScript, Tailwind, ESLint) called `load-board-portfolio`. Add Manrope and Geist Mono fonts. Set the white, DAT blue, dark blue, navy, charcoal and green colours from PLAN.md as Tailwind theme colours. Push to a new GitHub repo." *(App, fonts and colours done Dec 12, 2026. Tick this once the code is on GitHub.)*
-* [ ] **Phase 2: Add the data.** "Create `src/data/loads.ts` with the `Load` type from PLAN.md and fill it with the five loads from the 'Project loads' section. Add a helper that sorts loads: featured, then delivered, then newest."
+* [x] **Phase 1: Set up the project.** "Create a Next.js app (App Router, TypeScript, Tailwind, ESLint) called `load-board-portfolio`. Add Manrope and Geist Mono fonts. Set the white, DAT blue, dark blue, navy, charcoal and green colours from PLAN.md as Tailwind theme colours. Push to a new GitHub repo."
+* [x] **Phase 2: Add the data.** "Create `src/data/loads.ts` with the `Load` type from PLAN.md and fill it with the five loads from the 'Project loads' section. Add a helper that sorts loads: featured, then delivered, then newest."
 * [ ] **Phase 3: Build the board.** "Build `LoadBoard`, `LoadRow`, `StatusBadge` and `EquipmentTags`. Render loads as a real table on desktop with the columns in PLAN.md. Each row links to `/loads/[slug]`."
 * [ ] **Phase 4: Mobile cards and filters.** "Add `LoadCard` and `RouteLine` and show cards instead of the table under 768 px. Add `BoardFilters` with status and tag chips; filtering happens on the client, no page reload."
 * [ ] **Phase 5: The rest of the main page.** "Build `HeaderBar` with a Europe/Belgrade clock, `Hero` with the headline and two buttons, `DriverProfile`, `ContactDispatch` and `Footer`, using the copy in PLAN.md. Smooth scroll for the nav links. Then do the Phase 5b tasks under Template sections in Styling."
@@ -316,12 +319,13 @@ On the board, DK-001's links become **Try the demo** (no login) and **Code**.
 
 ## Assumptions and open questions
 
-Check these before Phase 2, since the load wording depends on them.
+Answered on Dec 12, 2026, except the unticked ones.
 
-- [ ] **Statuses:** I guessed In transit for the job scraper and At pickup for the route planner. Set them to where each really stands.
-- [ ] **SMS provider:** I didn't check which service Cheap Flight Search uses. Put its real name in the equipment list.
-- [ ] **Repo links:** I couldn't list your GitHub repos from here. The plan assumes Dobar Komšija and the job scraper will be public with READMEs, which your other task covers.
-- [ ] **Dobar Komšija live link:** once demo mode is in, the Try the demo button opens it with no login. Check first that the demo's database holds no real client data.
-- [ ] **Client permission:** ask the business if you can name it or show screenshots with its data. Blur client names either way.
-- [ ] **A number for DK-001:** how many clients or pickups it handles would make the strongest line on the board.
+- [x] **Statuses:** Dobar Komšija in transit, Cheap Flight Search delivered, job scraper planned, route planner at pickup, this site in transit.
+- [x] **SMS provider:** Twilio.
+- [x] **Repo links:** Dobar Komšija, Cheap Flight Search, garbage\_disposal and this site are public. The job scraper has no repo yet.
+- [ ] **Dobar Komšija live link:** once demo mode is in, add the address as `links.live` on DK-001. Until then the app stops at a login page. Check first that the demo's database holds no real client data.
+- [x] **Client permission:** the business can be named. Blur client names in screenshots either way.
+- [x] **A number for DK-001:** designed to handle over 100 pickups a month.
+- [ ] **Dates:** the start and finish months in `loads.ts` come from GitHub commits. Correct them where a project started or finished earlier.
 - [ ] **CV file:** an English PDF for the Contact section's download button.
