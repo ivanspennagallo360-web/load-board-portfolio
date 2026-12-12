@@ -140,7 +140,7 @@ export type Load = {
   driverNote?: string;   // one or two sentences, first person
   links: { live?: string; github?: string };
   images?: { src: string; alt: string }[]; // files in /public/loads/<slug>/
-  pickupDate?: string;   // "2026-10" when you started; empty for planned loads
+  pickupDate?: string;   // "2026-10" when you started; for planned loads, the planned start
   deliveryDate?: string; // "2026-11" when it was finished
   updatedDate?: string;  // "2026-12-06" last change, used by the Age column
   featured?: boolean;    // pins it to the top
@@ -327,5 +327,5 @@ Answered on Dec 12, 2026, except the unticked ones.
 - [ ] **Dobar Komšija live link:** once demo mode is in, add the address as `links.live` on DK-001. Until then the app stops at a login page. Check first that the demo's database holds no real client data.
 - [x] **Client permission:** the business can be named. Blur client names in screenshots either way.
 - [x] **A number for DK-001:** designed to handle over 100 pickups a month.
-- [ ] **Dates:** the start and finish months in `loads.ts` come from GitHub commits. Correct them where a project started or finished earlier.
+- [ ] **Dates:** the start and finish months in `loads.ts` are placeholders. Replace them with the real ones before Phase 8 (deploy).
 - [ ] **CV file:** an English PDF for the Contact section's download button.

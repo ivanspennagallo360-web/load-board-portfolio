@@ -15,14 +15,14 @@ export type Load = {
   driverNote?: string; // one or two sentences, first person
   links: { live?: string; github?: string };
   images?: { src: string; alt: string }[]; // files in /public/loads/<slug>/
-  pickupDate?: string; // "2026-10", when work started; empty for planned loads
+  pickupDate?: string; // "2026-10", when work started; for planned loads, the planned start
   deliveryDate?: string; // "2026-11", when it was finished
   updatedDate?: string; // "2026-12-06", last time the project changed; used by the Age column
   featured?: boolean; // pins it to the top
 };
 
-// TODO(Ivan): every date below comes from the GitHub commits. Check them and
-// correct any project you started or finished earlier than its first commit.
+// TODO(Ivan): the pickupDate and deliveryDate months are placeholders. Replace them
+// with the real ones before the site goes live. updatedDate is the last GitHub commit.
 export const loads: Load[] = [
   {
     id: "DK-001",
@@ -57,7 +57,7 @@ export const loads: Load[] = [
     links: {
       github: "https://github.com/ivanspennagallo360-web/dobar_komsija",
     },
-    pickupDate: "2026-12",
+    pickupDate: "2026-10",
     updatedDate: "2026-12-06",
     featured: true,
   },
@@ -83,7 +83,7 @@ export const loads: Load[] = [
     links: {
       github: "https://github.com/ivanspennagallo360-web/cheap-flight-search",
     },
-    pickupDate: "2026-07",
+    pickupDate: "2026-06",
     deliveryDate: "2026-07",
     updatedDate: "2026-07-14",
   },
@@ -105,6 +105,7 @@ export const loads: Load[] = [
     driverNote:
       "Not built yet. The plan is to go through a job site page by page, pull the salaries out of the ad text and save it all as JSON.",
     links: {},
+    pickupDate: "2027-01",
   },
   {
     id: "RP-004",
