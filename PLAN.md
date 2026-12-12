@@ -163,6 +163,8 @@ Blue and white like the DAT board, dense where it shows data and calm everywhere
 - **Navy:** a deep navy (about `#0F2A44`) for headings and for the one or two dark bands on the page (stats strip, Equipment section), the way Swiftline uses a dark navy section.
 - **Charcoal:** about `#3D4448` for the active tab and selected rows, as on DAT.
 - **Green:** `#84C62B`, close to DAT's New Load Search button but not the same, only for counts and the Delivered status, as DAT uses it for result counts. Use it as a badge background with navy text, never as text on white.
+- **Orange:** `#EA6C13`, for featured hearts and as the At pickup badge background with navy text.
+- **Grey:** `#CBD2D9`, as the Planned badge background with navy text.
 - **Fonts:** a monospace font (JetBrains Mono or Geist Mono) for load IDs, status, tags and table headers; a geometric sans like Manrope for headings and body text, close to both template sites (assumed).
 - **Board details:** uppercase column headers, zebra rows, row highlight on hover, a small pulsing dot next to In transit loads.
 - **Restraint:** no stock truck photos or clip-art. The trucking feel comes from the board, route lines and the custom icons.
@@ -192,7 +194,7 @@ Add sites here before Phase 1, one line each: the link and exactly what to take 
 | --- | --- | --- |
 | LogiXpress theme | https://reactheme.com/products/wordpress/landing/logixpress/ | The Features section (card grid), see Template sections below |
 | Swiftline theme | https://swiftline.vamtam.com/landing-page/ | The Compatible Plugins tile grid and the stacked screens in the hero, see Template sections below |
-| DAT load board | `references/dat-board.png` | The whole page structure, see DAT layout below |
+| DAT load board | `references/dat-1.jpeg` to `dat-6.jpg` | The whole page structure, see DAT layout below |
 
 Rules for the references:
 
@@ -204,7 +206,7 @@ Rules for the references:
 
 The main page copies the structure of the DAT load board's Search Loads screen, top to bottom. Where this differs from the Load board layout section above (filter chips, the column list), this part wins. Colours follow the Look list above: DAT's white and blue.
 
-Save the four DAT screenshots as `references/dat-1.png` to `dat-4.png`.
+The DAT screenshots are `references/dat-1.jpeg` to `dat-6.jpg`.
 
 | DAT element | What it looks like | On the portfolio |
 | --- | --- | --- |
@@ -213,8 +215,8 @@ Save the four DAT screenshots as `references/dat-1.png` to `dat-4.png`.
 | Filter strip | Row of Min/Max inputs (Mileage, RPM, Rate) split by thin vertical lines | Stats strip instead: Years in logistics 9 \| Loads delivered \| Live apps \| Stack Next.js, Python. Count the loads from `loads.ts` |
 | Saved searches panel | Green New Load Search button, then rows with a green count badge (filled when there are results, outline when 0), bell icon, truck, origin, avail date; selected row dark | Quick filter rows: Web apps, Python tools, AI and ML (0 for now, outline badge), each with a green count badge; clicking a row filters the board and turns it dark |
 | Results header | "365 TOTAL RESULTS" in large uppercase, tabs All / Preferred / Blocked on the right | "5 TOTAL LOADS", tabs All / Delivered / In transit |
-| Group band | Grey full-width row: "233 EXACT MATCHES" | One band per status with its count, for example "1 DELIVERED" and "2 IN TRANSIT", splitting the table |
-| Results table | Dense white table, sortable headers with arrow, checkbox column, blue links for trip miles and company, heart for preferred, short codes (V, F) in narrow columns | Columns: Age (time since last update) · Start · Type (WEB, PY, AI) · Status (D, T) · Origin (problem) · Destination (result) · Load (project name as a blue link, heart if featured) · Equipment · Links |
+| Group band | Grey full-width row: "233 EXACT MATCHES" | One band per status with its count, for example "2 IN TRANSIT" and "1 DELIVERED", splitting the table. The band with the featured load comes first, the rest follow the sort order |
+| Results table | Dense white table, sortable headers with arrow, checkbox column, blue links for trip miles and company, heart for preferred, short codes (V, F) in narrow columns | Columns: Age (time since last update) · Start · Type (WEB, PY, AI, AUTO) · Status (the word in a coloured badge) · Origin (problem) · Destination (result) · Load (ID above the project name as a blue link, heart if featured) · Equipment · Links. Long texts wrap and every equipment tag shows. No sortable headers or checkboxes |
 | Right sidebar | Dark grey "REFINE YOUR SEARCH" panel with stacked boxes: Age slider, Trip, Equipment, Availability, Company | "REFINE YOUR SEARCH": Status, Type, Equipment (stack checkboxes), Year |
 | Post form | Dark band with inline inputs, a Comments box with a character limit, blue "+ POST" button | Contact form in the same style: Name, Email, Message, blue "+ SEND" button |
 | Accent colours | Green for actions and counts, bright blue for links and the Post button, orange for preferred hearts and delete | Same roles: green for counts and Delivered, blue for links and buttons, orange for featured hearts |
@@ -292,9 +294,9 @@ Follow the start-up order first, then do the phases in this order: 1, 2, 3, 4, 5
 
 * [x] **Phase 1: Set up the project.** "Create a Next.js app (App Router, TypeScript, Tailwind, ESLint) called `load-board-portfolio`. Add Manrope and Geist Mono fonts. Set the white, DAT blue, dark blue, navy, charcoal and green colours from PLAN.md as Tailwind theme colours. Push to a new GitHub repo."
 * [x] **Phase 2: Add the data.** "Create `src/data/loads.ts` with the `Load` type from PLAN.md and fill it with the five loads from the 'Project loads' section. Add a helper that sorts loads: featured, then delivered, then newest."
-* [ ] **Phase 3: Build the board.** "Build `LoadBoard`, `LoadRow`, `StatusBadge` and `EquipmentTags`. Render loads as a real table on desktop with the columns in PLAN.md. Each row links to `/loads/[slug]`."
-* [ ] **Phase 4: Mobile cards and filters.** "Add `LoadCard` and `RouteLine` and show cards instead of the table under 768 px. Add `BoardFilters` with status and tag chips; filtering happens on the client, no page reload."
-* [ ] **Phase 5: The rest of the main page.** "Build `HeaderBar` with a Europe/Belgrade clock, `Hero` with the headline and two buttons, `DriverProfile`, `ContactDispatch` and `Footer`, using the copy in PLAN.md. Smooth scroll for the nav links. Then do the Phase 5b tasks under Template sections in Styling."
+* [x] **Phase 3: Build the board.** "Build `LoadBoard`, `LoadRow`, `StatusBadge` and `EquipmentTags`. Render loads as a real table on desktop with the columns in PLAN.md, under the '5 TOTAL LOADS' header and split into status bands. Each row links to `/loads/[slug]`."
+* [ ] **Phase 4: Mobile cards and filters.** "Add `LoadCard` and `RouteLine` and show cards instead of the table under 768 px. Add `BoardFilters` with the filters from the DAT layout table instead of chips: the All / Delivered / In transit tabs, the quick filter rows and the Refine sidebar. Filtering happens on the client, no page reload."
+* [ ] **Phase 5: The rest of the main page.** "Build `HeaderBar` with a Europe/Belgrade clock, `Hero` with the headline and two buttons, the stats strip and big tab buttons from the DAT layout table, `DriverProfile`, `ContactDispatch` and `Footer`, using the copy in PLAN.md. Smooth scroll for the nav links. Then do the Phase 5b tasks under Template sections in Styling."
 * [ ] **Phase 6: Detail pages.** "Create `/loads/[slug]` with `generateStaticParams` from `loads.ts`. Layout: ID and status, title, route, cargo list, equipment, driver's note, screenshots with `next/image`, live and GitHub buttons, back to board link. 404 for unknown slugs."
 * [ ] **Phase 7: Polish and SEO.** "Add page titles and descriptions, an Open Graph image showing the headline, a favicon, and `sitemap.ts`. Check keyboard navigation and that every status has text, not only colour. Run Lighthouse and fix anything under 90."
 * [ ] **Phase 8: Deploy.** Import the GitHub repo into Vercel (it picks up Next.js by itself) and deploy. Every push to `main` then redeploys.

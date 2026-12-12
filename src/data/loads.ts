@@ -162,6 +162,13 @@ export const loads: Load[] = [
   },
 ];
 
+export const statusLabels: Record<LoadStatus, string> = {
+  delivered: "Delivered",
+  in_transit: "In transit",
+  at_pickup: "At pickup",
+  planned: "Planned",
+};
+
 const statusOrder: Record<LoadStatus, number> = {
   delivered: 0,
   in_transit: 1,

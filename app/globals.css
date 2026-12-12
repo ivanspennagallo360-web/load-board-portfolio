@@ -11,6 +11,10 @@
   --color-charcoal: #3d4448;
   /* Counts and Delivered only, as a background with navy text. */
   --color-green: #84c62b;
+  /* At pickup and featured hearts. Works for thin icons on white and under navy text. */
+  --color-orange: #ea6c13;
+  /* Planned, as a background with navy text. */
+  --color-grey: #cbd2d9;
 }
 
 @theme inline {

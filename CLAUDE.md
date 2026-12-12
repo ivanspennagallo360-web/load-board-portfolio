@@ -8,7 +8,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 A one-page developer portfolio styled as a freight dispatch load board: each project is a "load". Next.js 16 App Router, React 19, TypeScript, Tailwind 4, to be deployed on Vercel.
 
-Phase 1 set up the fonts and theme colours; `app/page.tsx` is a temporary page for checking them. The design, copy, data model and build phases are all in `PLAN.md`; read the relevant section before building anything, and check its phase checkboxes for progress.
+`app/page.tsx` shows the load board under a temporary heading; Phase 5 adds the header, hero and other sections around it. The design, copy, data model and build phases are all in `PLAN.md`; read the relevant section before building anything, and check its phase checkboxes for progress.
 
 ## Commands
 
@@ -34,7 +34,7 @@ npx next typegen && npx tsc --noEmit   # type check without a build
 - Filtering happens on the client. Equipment tiles and the quick filter rows also filter the board, so filter state has to be shared above those sections rather than kept inside the table.
 - Loads render as a real `<table>` on desktop and as cards under 768 px.
 
-- Default board order: featured, then delivered before in transit, then newest delivery date.
+- Default board order: featured, then delivered before in transit, then newest delivery date. The table groups that list into one band per status, and the band with the first load comes first.
 - Contact starts as a plain email link. Don't add a form service without asking.
 
 ## Phase workflow
@@ -54,10 +54,10 @@ npx next typegen && npx tsc --noEmit   # type check without a build
 | Navy | `#0F2A44` | Headings and the one or two dark bands |
 | Charcoal | `#3D4448` | Active tab, selected rows |
 | Green | `#84C62B` | Counts and Delivered only |
-| Orange | not set | Featured hearts, At pickup |
-| Grey | not set | Planned |
+| Orange | `#EA6C13` | Featured hearts, At pickup |
+| Grey | `#CBD2D9` | Planned |
 
-DAT blue and green are too light for text on white. Use them as backgrounds with navy text on top.
+DAT blue, green, orange and grey are too light for text on white. Use them as backgrounds with navy text on top.
 
 **Fonts:** Manrope for headings and body; Geist Mono for load IDs, status, tags and table headers.
 
@@ -81,8 +81,8 @@ DAT blue and green are too light for text on white. Use them as backgrounds with
 
 - **Folders:** the router is the root `app/` folder, while the plan puts data and components under `src/`. Don't create `src/app`: Next.js ignores it while a root `app/` exists.
 - **Import alias:** `@/*` maps to the repo root, so it is `@/src/data/loads`, not `@/data/loads`.
-- **Tailwind:** it runs through the `@tailwindcss/turbopack` loader in `next.config.ts`, with no PostCSS config, so styles depend on Turbopack. There is no `tailwind.config`; theme tokens go in `@theme` in `app/globals.css`: `page`, `line` (borders), `blue` (DAT blue), `dark-blue`, `navy`, `charcoal`, `green`.
+- **Tailwind:** it runs through the `@tailwindcss/turbopack` loader in `next.config.ts`, with no PostCSS config, so styles depend on Turbopack. There is no `tailwind.config`; theme tokens go in `@theme` in `app/globals.css`: `page`, `line` (borders), `blue` (DAT blue), `dark-blue`, `navy`, `charcoal`, `green`, `orange`, `grey`.
 - **Cache Components (`cacheComponents: true`):**
-  - Reading the current time during render needs a `<Suspense>` boundary above the component, or has to move into an effect. This applies to the Belgrade clock and the board's Age column.
+  - Reading the current time during render needs a `<Suspense>` boundary above the component, or has to move into an effect. This applies to the Belgrade clock. The board's Age column gets its date from a `"use cache"` function instead (`getToday` in `app/page.tsx`), which keeps the page static.
   - `dynamicParams` and `runtime` route exports are not available. `generateStaticParams` must return at least one entry, and unknown slugs need `notFound()` in the page.
   - Routes stay mounted but hidden after client navigation, so component state (filters, open sheets) survives going to a detail page and back.
