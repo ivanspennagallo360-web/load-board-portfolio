@@ -8,11 +8,7 @@ The site is a one-page dispatch load board where each project is a load, built i
 
 A recruiter should get your story in five seconds: dispatcher who now ships software. The board look does that without a paragraph of explanation.
 
-**Headline (pick one):**
-
-1. 9 years keeping trucks on time. Now I build the software.
-2. Dispatcher by trade. Developer by choice.
-3. I used to track loads. Now I ship them.
+**Headline:** 9 years keeping trucks on time. Now I build the software.
 
 **Subline:** Dispatcher in Kragujevac, Serbia, moving into web development and AI engineering. Next.js, Supabase, Python.
 
@@ -332,4 +328,6 @@ Answered on Dec 12, 2026, except the unticked ones.
 - [x] **Client permission:** the business can be named. Blur client names in screenshots either way.
 - [x] **A number for DK-001:** designed to handle over 100 pickups a month.
 - [ ] **Dates:** the start and finish months in `loads.ts` are placeholders. Replace them with the real ones before Phase 8 (deploy).
-- [ ] **CV file:** an English PDF for the Contact section's download button.
+- [x] **Headline:** "9 years keeping trucks on time. Now I build the software."
+- [x] **Contact links:** ivanspennagallo360@gmail.com and https://www.linkedin.com/in/ivan-spennagallo-74bb6722b/
+- [ ] **CV file:** an English PDF for the Contact section's download button. Use a web version without the home address, phone numbers and date of birth, because this repo is public. Leave the button out until that file is there.
