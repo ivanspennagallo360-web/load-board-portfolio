@@ -169,6 +169,14 @@ export const statusLabels: Record<LoadStatus, string> = {
   planned: "Planned",
 };
 
+/** Short codes for the board's Type column, with the full names for filters and tooltips. */
+export const tagLabels: Record<LoadTag, { code: string; name: string }> = {
+  web: { code: "WEB", name: "Web app" },
+  python: { code: "PY", name: "Python" },
+  ai: { code: "AI", name: "AI inside the product" },
+  automation: { code: "AUTO", name: "Automation" },
+};
+
 const statusOrder: Record<LoadStatus, number> = {
   delivered: 0,
   in_transit: 1,

@@ -8,7 +8,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 A one-page developer portfolio styled as a freight dispatch load board: each project is a "load". Next.js 16 App Router, React 19, TypeScript, Tailwind 4, to be deployed on Vercel.
 
-`app/page.tsx` shows the load board under a temporary heading; Phase 5 adds the header, hero and other sections around it. The design, copy, data model and build phases are all in `PLAN.md`; read the relevant section before building anything, and check its phase checkboxes for progress.
+`app/page.tsx` shows the load board with its filters under a temporary heading; Phase 5 adds the header, hero and other sections around it. The design, copy, data model and build phases are all in `PLAN.md`; read the relevant section before building anything, and check its phase checkboxes for progress.
 
 ## Commands
 
@@ -31,9 +31,9 @@ npx next typegen && npx tsc --noEmit   # type check without a build
 ## Planned architecture
 
 - All project content lives in one typed file, `src/data/loads.ts`; there is no database. The board, the filters and the `/loads/[slug]` pages (through `generateStaticParams`) all read from it, so adding a project means adding one object.
-- Filtering happens on the client. Equipment tiles and the quick filter rows also filter the board, so filter state has to be shared above those sections rather than kept inside the table.
-- Loads render as a real `<table>` on desktop and as cards under 768 px.
-
+- Filtering happens on the client. `FilterProvider` holds one `Filters` object (`src/lib/filters.ts`) around the whole page. The quick filters, tabs, Refine checkboxes and later the Equipment tiles all read and set it through `useFilters()`, so they always agree. Options come from `loads.ts`.
+- Loads render as a real `<table>` on desktop and as cards under 768 px. Both are in the HTML and CSS shows one. The Refine sidebar shows from 1280 px; below that it is a bottom sheet.
+- `sr-only` texts inside a sideways-scrolling box need `relative` on that box, or the whole page scrolls sideways.
 - Default board order: featured, then delivered before in transit, then newest delivery date. The table groups that list into one band per status, and the band with the first load comes first.
 - Contact starts as a plain email link. Don't add a form service without asking.
 
@@ -52,7 +52,7 @@ npx next typegen && npx tsc --noEmit   # type check without a build
 | DAT blue | `#12B5E5` | Icons, borders, route lines, active filters, In transit badge; links on navy bands |
 | Dark blue | `#00728F` | Links on light backgrounds, buttons with white text; not on navy |
 | Navy | `#0F2A44` | Headings and the one or two dark bands |
-| Charcoal | `#3D4448` | Active tab, selected rows |
+| Charcoal | `#3D4448` | Active tab, selected rows, Refine sidebar |
 | Green | `#84C62B` | Counts and Delivered only |
 | Orange | `#EA6C13` | Featured hearts, At pickup |
 | Grey | `#CBD2D9` | Planned |

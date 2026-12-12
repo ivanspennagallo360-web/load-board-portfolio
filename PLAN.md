@@ -40,7 +40,7 @@ One main page with five sections, plus one detail page per project. Nothing else
 
 ## Load board layout and components
 
-The board is a dense table on desktop and a stack of cards on mobile, with filter chips above it.
+The board is a dense table on desktop and a stack of cards on mobile, with filters around it. The filters and the final columns are in the DAT layout table under Styling.
 
 **Desktop board, one row per load:**
 
@@ -61,13 +61,15 @@ Clicking a row opens `/loads/[slug]`. The ORIGIN and DEST columns together are t
 | --- | --- |
 | `HeaderBar` | Name, Belgrade clock, nav links, GitHub icon |
 | `Hero` | Headline, subline, two buttons |
-| `BoardFilters` | Chips: All, Delivered, In transit, and stack chips (Next.js, Python, AI) |
-| `LoadBoard` | Reads the loads file, applies filters, renders a table or cards |
+| `BoardFilters` | The quick filters (rows on desktop, chips on phones) and the All / Delivered / In transit tabs |
+| `RefineFilters` | The Status, Type, Equipment and Start year checkboxes, in the sidebar or in the Refine bottom sheet |
+| `FilterProvider` | Holds the filters above the page sections, so the Equipment tiles can filter the board too |
+| `LoadBoard` | Reads the loads file, applies filters, renders the table, the cards and the sidebar |
 | `LoadRow` | One desktop row |
-| `LoadCard` | Same data as a mobile card |
+| `LoadCard` | Same data as a mobile card; type, start and last update share one small line |
 | `StatusBadge` | Coloured pill with the status word |
 | `EquipmentTags` | Small mono tags for the stack |
-| `RouteLine` | Origin dot, line, destination dot (used on cards and the detail page) |
+| `RouteLine` | Origin dot, line, destination dot, top to bottom: road dashes first, circuit trace at the end (used on cards and the detail page) |
 | `LoadDetail` | Detail page body: problem, what you built, result, stack, links, screenshots |
 | `DriverProfile` | About section with endorsements |
 | `DispatchLog` | Short dated update list (optional) |
@@ -161,7 +163,7 @@ Blue and white like the DAT board, dense where it shows data and calm everywhere
 - **DAT blue:** `#12B5E5`, close to DAT's Edit button in your screenshot but not the same, for icons, borders, route lines, active filters and the In transit badge. Too light for text on white: text on top of it is navy. On navy bands it can be used for text and links.
 - **Dark blue:** `#00728F`, for links on light backgrounds and for buttons with white text. Not on navy bands, where it is too dark to read.
 - **Navy:** a deep navy (about `#0F2A44`) for headings and for the one or two dark bands on the page (stats strip, Equipment section), the way Swiftline uses a dark navy section.
-- **Charcoal:** about `#3D4448` for the active tab and selected rows, as on DAT.
+- **Charcoal:** about `#3D4448` for the active tab, selected rows and the Refine sidebar, as on DAT.
 - **Green:** `#84C62B`, close to DAT's New Load Search button but not the same, only for counts and the Delivered status, as DAT uses it for result counts. Use it as a badge background with navy text, never as text on white.
 - **Orange:** `#EA6C13`, for featured hearts and as the At pickup badge background with navy text.
 - **Grey:** `#CBD2D9`, as the Planned badge background with navy text.
@@ -174,8 +176,8 @@ The DAT blue and green are shifted slightly from the colours in your screenshots
 
 **Mobile (under 768 px)**
 
-- The table becomes a list of `LoadCard`s: ID and status badge on top, title, `RouteLine` (origin → destination), equipment tags, then the action buttons full width.
-- Filter chips scroll sideways in one row.
+- The table becomes a list of `LoadCard`s: ID and status badge on top, title, one small line with type, start and last update, `RouteLine` (origin → destination), equipment tags, then the action buttons sharing the full width. The status bands stay as small headings between the cards.
+- The quick filters become chips with counts that scroll sideways in one row.
 - Header collapses to name + a menu button.
 - Tap targets at least 44 px high.
 
@@ -213,15 +215,15 @@ The DAT screenshots are `references/dat-1.jpeg` to `dat-6.jpg`.
 | Top nav | Thin white bar, uppercase grey text links split by thin vertical lines, active link dark and bold, icons and user name on the right | LOADS, ABOUT, CONTACT, GITHUB split the same way, your name on the right |
 | Big tab buttons | Wide rounded buttons with an icon: Search Trucks, Post Trucks, Search Loads; active one dark charcoal with white text | SEARCH LOADS (projects, active), DRIVER PROFILE (about), CONTACT DISPATCH |
 | Filter strip | Row of Min/Max inputs (Mileage, RPM, Rate) split by thin vertical lines | Stats strip instead: Years in logistics 9 \| Loads delivered \| Live apps \| Stack Next.js, Python. Count the loads from `loads.ts` |
-| Saved searches panel | Green New Load Search button, then rows with a green count badge (filled when there are results, outline when 0), bell icon, truck, origin, avail date; selected row dark | Quick filter rows: Web apps, Python tools, AI and ML (0 for now, outline badge), each with a green count badge; clicking a row filters the board and turns it dark |
-| Results header | "365 TOTAL RESULTS" in large uppercase, tabs All / Preferred / Blocked on the right | "5 TOTAL LOADS", tabs All / Delivered / In transit |
+| Saved searches panel | Green New Load Search button, then rows with a green count badge (filled when there are results, outline when 0), bell icon, truck, origin, avail date; selected row dark | Quick filter rows: Web apps, Python tools, AI and ML (0 for now, outline badge), each with a green count badge; clicking a row filters the board and turns it dark. A click starts a new search: it clears the tabs and the sidebar first, so the count always matches the result. Clicking the dark row again shows all loads. AI and ML says: "No AI loads on the board yet. Next up: a logistics ML project, such as predicting late deliveries." |
+| Results header | "365 TOTAL RESULTS" in large uppercase, tabs All / Preferred / Blocked on the right | "5 TOTAL LOADS", or "2 OF 5 LOADS" and a Clear filters button while filtered; tabs All / Delivered / In transit. The tabs tick Status in the sidebar too |
 | Group band | Grey full-width row: "233 EXACT MATCHES" | One band per status with its count, for example "2 IN TRANSIT" and "1 DELIVERED", splitting the table. The band with the featured load comes first, the rest follow the sort order |
 | Results table | Dense white table, sortable headers with arrow, checkbox column, blue links for trip miles and company, heart for preferred, short codes (V, F) in narrow columns | Columns: Age (time since last update) · Start · Type (WEB, PY, AI, AUTO) · Status (the word in a coloured badge) · Origin (problem) · Destination (result) · Load (ID above the project name as a blue link, heart if featured) · Equipment · Links. Long texts wrap and every equipment tag shows. No sortable headers or checkboxes |
-| Right sidebar | Dark grey "REFINE YOUR SEARCH" panel with stacked boxes: Age slider, Trip, Equipment, Availability, Company | "REFINE YOUR SEARCH": Status, Type, Equipment (stack checkboxes), Year |
+| Right sidebar | Dark grey "REFINE YOUR SEARCH" panel with stacked boxes: Age slider, Trip, Equipment, Availability, Company | "REFINE YOUR SEARCH": a charcoal panel with light boxes for Status, Type, Equipment and Start year, all checkboxes. Equipment shows the tools used in two or more loads, then "Show all". A load matches when it has at least one ticked option in every box that has ticks |
 | Post form | Dark band with inline inputs, a Comments box with a character limit, blue "+ POST" button | Contact form in the same style: Name, Email, Message, blue "+ SEND" button |
 | Accent colours | Green for actions and counts, bright blue for links and the Post button, orange for preferred hearts and delete | Same roles: green for counts and Delivered, blue for links and buttons, orange for featured hearts |
 
-**Mobile:** the right sidebar becomes a Refine button that opens a bottom sheet, the big tab buttons become a scrollable row, and table rows become cards as in the Mobile list above.
+**Mobile:** below 1280 px, where it no longer fits beside the table, the right sidebar becomes a Refine button that opens a bottom sheet. On phones the big tab buttons become a scrollable row, and table rows become cards as in the Mobile list above.
 
 **Contact form note:** a form needs somewhere to send messages. Start with a plain email link; a form service can come later (assumed, decide when you reach Phase 5).
 
@@ -295,7 +297,7 @@ Follow the start-up order first, then do the phases in this order: 1, 2, 3, 4, 5
 * [x] **Phase 1: Set up the project.** "Create a Next.js app (App Router, TypeScript, Tailwind, ESLint) called `load-board-portfolio`. Add Manrope and Geist Mono fonts. Set the white, DAT blue, dark blue, navy, charcoal and green colours from PLAN.md as Tailwind theme colours. Push to a new GitHub repo."
 * [x] **Phase 2: Add the data.** "Create `src/data/loads.ts` with the `Load` type from PLAN.md and fill it with the five loads from the 'Project loads' section. Add a helper that sorts loads: featured, then delivered, then newest."
 * [x] **Phase 3: Build the board.** "Build `LoadBoard`, `LoadRow`, `StatusBadge` and `EquipmentTags`. Render loads as a real table on desktop with the columns in PLAN.md, under the '5 TOTAL LOADS' header and split into status bands. Each row links to `/loads/[slug]`."
-* [ ] **Phase 4: Mobile cards and filters.** "Add `LoadCard` and `RouteLine` and show cards instead of the table under 768 px. Add `BoardFilters` with the filters from the DAT layout table instead of chips: the All / Delivered / In transit tabs, the quick filter rows and the Refine sidebar. Filtering happens on the client, no page reload."
+* [x] **Phase 4: Mobile cards and filters.** "Add `LoadCard` and `RouteLine` and show cards instead of the table under 768 px. Add `BoardFilters` with the filters from the DAT layout table instead of chips: the All / Delivered / In transit tabs, the quick filter rows and the Refine sidebar. Filtering happens on the client, no page reload."
 * [ ] **Phase 5: The rest of the main page.** "Build `HeaderBar` with a Europe/Belgrade clock, `Hero` with the headline and two buttons, the stats strip and big tab buttons from the DAT layout table, `DriverProfile`, `ContactDispatch` and `Footer`, using the copy in PLAN.md. Smooth scroll for the nav links. Then do the Phase 5b tasks under Template sections in Styling."
 * [ ] **Phase 6: Detail pages.** "Create `/loads/[slug]` with `generateStaticParams` from `loads.ts`. Layout: ID and status, title, route, cargo list, equipment, driver's note, screenshots with `next/image`, live and GitHub buttons, back to board link. 404 for unknown slugs."
 * [ ] **Phase 7: Polish and SEO.** "Add page titles and descriptions, an Open Graph image showing the headline, a favicon, and `sitemap.ts`. Check keyboard navigation and that every status has text, not only colour. Run Lighthouse and fix anything under 90."

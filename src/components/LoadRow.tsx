@@ -1,16 +1,10 @@
 import Link from "next/link";
-import type { Load, LoadTag } from "@/src/data/loads";
+import type { Load } from "@/src/data/loads";
 import { formatAge, formatMonth } from "@/src/lib/dates";
 import { EquipmentTags } from "./EquipmentTags";
 import { HeartIcon } from "./icons/HeartIcon";
 import { StatusBadge } from "./StatusBadge";
-
-const typeCodes: Record<LoadTag, { code: string; name: string }> = {
-  web: { code: "WEB", name: "Web app" },
-  python: { code: "PY", name: "Python" },
-  ai: { code: "AI", name: "AI inside the product" },
-  automation: { code: "AUTO", name: "Automation" },
-};
+import { TypeCodes } from "./TypeCodes";
 
 const cell = "px-2 py-3 align-top first:pl-3";
 
@@ -42,15 +36,7 @@ export function LoadRow({ load, today }: { load: Load; today: string }) {
         )}
       </td>
       <td className={`${cell} font-mono text-xs/5 whitespace-nowrap`}>
-        {load.tags.map((tag) => (
-          <abbr
-            key={tag}
-            title={typeCodes[tag].name}
-            className="relative z-10 cursor-help no-underline"
-          >
-            {typeCodes[tag].code}{" "}
-          </abbr>
-        ))}
+        <TypeCodes tags={load.tags} />
       </td>
       <td className={cell}>
         <StatusBadge status={load.status} />
